@@ -21,7 +21,7 @@ if ispc
   
     root = 'C:/Users/Toru Takahashi/Dropbox/TakahashiDesktop/学振/海外学振/LIBR研究/WB/AdviceTask';
     results_dir = [root '/ATresults'];
-    FIT_SUBJECT = '6544b95b7a6b86a8cd8feb88'; %  6550ea5723a7adbcc422790b 5afa19a4f856320001cf920f(No advice participant)  TORUTEST
+    FIT_SUBJECT = '6550ea5723a7adbcc422790b'; % 6544b95b7a6b86a8cd8feb88  5afa19a4f856320001cf920f(No advice participant)  TORUTEST
     INPUT_DIRECTORY = [root '/Advicedata/WB_Advice'];  % Where the subject file is located
     %INPUT_DIRECTORYforSIM = [root '/ATresults/ForSIM'];  % Where the subject file is located
     INPUT_DIRECTORYforSIM = 'C:/Users/Toru Takahashi/Dropbox/TakahashiDesktop/AdviceResults/Activeinferenceloss2lessconstomega025/paramcombi5';

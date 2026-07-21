@@ -248,7 +248,8 @@ context_floor = 1;
             if option == 1
                 %p_o_hint(:,trial) = A{1}(:,:,1)*p_context(:,:,trial);
                 p_o_hint_trial(:,trial) = A{1}(:,:,trial)*p_context(:,:,trial);
-                true_p_o_hint(:,trial) = true_A{1}(:,:,1)*true_context(:,:,trial);
+                true_p_o_hint(:,trial) = true_A{1}(:,:,trial)*true_context(:,:,trial);
+                % true_p_o_hint(:,trial) = true_A{1}(:,:,1)*true_context(:,:,trial);
                 % novelty_value(option,tp,trial) = .5*dot(A{1}(:,1,trial),info_gain(:,1)) + .5*dot(A{1}(:,2,trial),info_gain(:,1));
                 % novelty_value(option,tp,trial) = (sum(sum(a{1}(:,:,trial))))^-1;
                 %a_sums{1}(:,:,trial) = [sum(a{1}(:,1,trial)) sum(a{1}(:,2,trial)); sum(a{1}(:,1,trial)) sum(a{1}(:,2,trial))];
