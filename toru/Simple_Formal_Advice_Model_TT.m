@@ -257,7 +257,7 @@ context_floor = 1;
                 %marginalize over context state factor (i.e. left better or right better)
                 %novelty_for_each_observation = info_gain(:,1)*p_context(1,:,trial) + info_gain(:,2)*p_context(2,:,trial);
                 %novelty_value(option,tp,trial) = sum(novelty_for_each_observation);
-                epistemic_value(option,tp,trial) = G_epistemic_value(A{1}(:,:,trial),p_context(:,:,trial));
+                epistemic_value(option,tp,trial) = G_epistemic_value({A{1}(:,:,trial)},p_context(:,:,trial));
                 %epistemic_value(option,tp,trial) = G_epistemic_value(log(A{1}(:,:,trial)),log(p_context(:,:,trial))); %Wrong version because A and s should be probability
 
 %                 % state belief update (looking ahead)
@@ -363,8 +363,8 @@ context_floor = 1;
 
             % state belief update
         
-            pp_context(:,:,trial) = p_context(:,:,trial).*A{1}(:,hint_outcomes(trial),trial)...
-                            /sum(p_context(:,:,trial).*A{1}(:,hint_outcomes(trial),trial),1);
+            pp_context(:,:,trial) = p_context(:,:,trial).*A{1}(hint_outcomes(trial),:,trial)'...
+                                  /sum(p_context(:,:,trial).*A{1}(hint_outcomes(trial),:,trial)',1);
 
 
             for option = 2:3
@@ -547,8 +547,8 @@ for i = find(qx > exp(-16))'
     % probability over outcomes for this combination of causes
     po   = 1;
     for g = 1:numel(A)
-        %po = spm_cross(po,A{g}(:,i));
-        po = spm_cross(po,A(:,i));
+        po = spm_cross(po,A{g}(:,i));
+        %po = spm_cross(po,A(:,i));
     end
     po = po(:);
     qo = qo + qx(i)*po;
